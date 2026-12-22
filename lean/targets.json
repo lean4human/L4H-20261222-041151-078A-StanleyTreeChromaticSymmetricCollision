@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261222-041151-078A-StanleyTreeChromaticSymmetricCollision",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e3c7203b2ceeadc9683c86f37f76958c794d8550aabca1c40c293396fc10663e",
+      "source": {
+        "revision": "4aa3758dd3cf9c974109b67771112662c5326163",
+        "path": "README.md",
+        "sha256": "47d5af23f6e4552ee7a81a286b1d5d1eb74cecbc6474a76059fb2788cdd768f1",
+        "authors": [
+          "Richard P. Stanley"
+        ],
+        "locator": "Open Problem Garden 36880, opening problem and the definition in discussion paragraph 1",
+        "prior_credit": "Richard P. Stanley asked this question in 1995. The Garden note asks for a pair of trees."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist two nonisomorphic finite unrooted trees with the same chromatic symmetric function? Equivalently, for every positive integer k and every k-tuple of nonnegative integers, the two trees must have equally many proper vertex colorings with labeled colors 1 through k in which each color occurs the prescribed number of times. Here a tree is a nonempty connected acyclic simple graph.",
+          "title": "Can two nonisomorphic trees have the same chromatic symmetric function?",
+          "value": "A pair would disprove the tree isomorphism conjecture. Orellana and Tomba give a reduction and the general question remains open in the sources checked."
+        },
+        "zh": {
+          "statement": "是否存在两棵不同构的有限无根树，具有相同的染色对称函数？也就是说，对任意正整数 k 和任意 k 元非负整数向量，两棵树使用编号为 1 到 k 的颜色、每种颜色的使用次数均为向量中对应分量的正常顶点染色数都相等。树指非空、连通、无圈的简单图。",
+          "title": "两棵不同构的树能否有相同的染色对称函数？",
+          "value": "这样的树对将否定树同构猜想。Orellana 和 Tomba 给出了一个等价问题。所查文献仍将一般情形列为开放问题。"
+        }
+      }
+    }
+  }
 }
