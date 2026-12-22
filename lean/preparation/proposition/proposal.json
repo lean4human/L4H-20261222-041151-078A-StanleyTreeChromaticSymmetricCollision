@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist",
+      "id": "pair",
+      "lean_fragment": "∃ (n m : ℕ) (T : SimpleGraph (Fin n)) (U : SimpleGraph (Fin m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "trees",
+      "id": "trees",
+      "lean_fragment": "T.IsTree ∧ U.IsTree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "non-isomorphic",
+      "id": "distinct",
+      "lean_fragment": "¬ Nonempty (T ≃g U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the same chromatic symmetric function",
+      "id": "coefficients",
+      "lean_fragment": "∀ (k : ℕ), 0 < k → ∀ d : Fin k → ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "proper colorings",
+      "id": "left",
+      "lean_fragment": "(∀ v w, T.Adj v w → f v ≠ f w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "proper colorings",
+      "id": "right",
+      "lean_fragment": "(∀ v w, U.Adj v w → f v ≠ f w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "appears exactly",
+      "id": "counts",
+      "lean_fragment": "∀ i, Nat.card {v : Fin n // f v = i} = d i} =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "appears exactly",
+      "id": "same",
+      "lean_fragment": "∀ i, Nat.card {v : Fin m // f v = i} = d i}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4aa3758dd3cf9c974109b67771112662c5326163",
+  "reading": {
+    "en": {
+      "contribution": "A pair would disprove the tree isomorphism conjecture. Orellana and Tomba give a reduction and the general question remains open in the sources checked.",
+      "credit": "Richard P. Stanley asked this question in 1995. The Garden note asks for a pair of trees.",
+      "motivation": "All trees of a given order have the same chromatic polynomial. Does keeping the size of every color class distinguish them?",
+      "statement": "Do there exist two nonisomorphic finite unrooted trees with the same chromatic symmetric function? Equivalently, for every positive integer k and every k-tuple of nonnegative integers, the two trees must have equally many proper vertex colorings with labeled colors 1 through k in which each color occurs the prescribed number of times. Here a tree is a nonempty connected acyclic simple graph.",
+      "title": "Can two nonisomorphic trees have the same chromatic symmetric function?"
+    },
+    "zh": {
+      "contribution": "这样的树对将否定树同构猜想。Orellana 和 Tomba 给出了一个等价问题。所查文献仍将一般情形列为开放问题。",
+      "credit": "Richard P. Stanley 于 1995 年提出这个问题。原帖询问这样的树对是否存在。",
+      "motivation": "顶点数相同的树有相同的染色多项式。保留每种颜色的使用次数能否区分它们？",
+      "statement": "是否存在两棵不同构的有限无根树，具有相同的染色对称函数？也就是说，对任意正整数 k 和任意 k 元非负整数向量，两棵树使用编号为 1 到 k 的颜色、每种颜色的使用次数均为向量中对应分量的正常顶点染色数都相等。树指非空、连通、无圈的简单图。",
+      "title": "两棵不同构的树能否有相同的染色对称函数？"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-041151-078A-StanleyTreeChromaticSymmetricCollision",
+  "review_scope": {
+    "boundary_cases": "The two orders vary independently. Singletons and unused colors are allowed.",
+    "correspondence": {
+      "conclusion": "Do there exist two nonisomorphic finite unrooted trees with the same chromatic symmetric function? Equivalently, for every positive integer k and every k-tuple of nonnegative integers, the two trees must have equally many proper vertex colorings with labeled colors 1 through k in which each color occurs the prescribed number of times. Here a tree is a nonempty connected acyclic simple graph.",
+      "correspondence": "The question asks for a pair. Both finite orders are free. The vertices and the colors are indexed from zero in Lean. For every positive palette size, both trees are tested against the very same multiplicity vector, including zero entries. Every monomial has finite support and fits in some such palette. No root or vertex order is part of the graph isomorphism.",
+      "definitions": "All graphs are finite, simple and undirected. Trees are nonempty, connected, acyclic and unrooted. A proper coloring gives adjacent vertices different labels. For a palette of k labels, a vector of k nonnegative integers specifies the sizes of the color classes in order. Equality of chromatic symmetric functions means equality of the counts for every such vector and every positive k.",
+      "hypotheses": "The two orders vary independently. Singletons and unused colors are allowed.",
+      "reviewer": "site-review-p-d80y_wSeiJM-lvuNEcyuGxcHX8J6yU7KmLVYIJfV0",
+      "scope": "The question asks for a pair. Both finite orders are free. The vertices and the colors are indexed from zero in Lean. For every positive palette size, both trees are tested against the very same multiplicity vector, including zero entries. Every monomial has finite support and fits in some such palette. No root or vertex order is part of the graph isomorphism.",
+      "source_statement": "Do there exist two nonisomorphic finite unrooted trees with the same chromatic symmetric function? Equivalently, for every positive integer k and every k-tuple of nonnegative integers, the two trees must have equally many proper vertex colorings with labeled colors 1 through k in which each color occurs the prescribed number of times. Here a tree is a nonempty connected acyclic simple graph."
+    },
+    "dependencies": "Mathlib simple graphs and cardinalities of finite types. Every vertex and palette type is finite.",
+    "domains": "All graphs are finite, simple and undirected. Trees are nonempty, connected, acyclic and unrooted. A proper coloring gives adjacent vertices different labels. For a palette of k labels, a vector of k nonnegative integers specifies the sizes of the color classes in order. Equality of chromatic symmetric functions means equality of the counts for every such vector and every positive k.",
+    "nonvacuity": "A four-vertex path and a four-vertex star are distinct trees. The question tests all their color multiplicities, not just totals.",
+    "preparer": "site-publication-4aa3758dd3cf9c974109b67771112662c5326163",
+    "reviewer": "site-review-p-d80y_wSeiJM-lvuNEcyuGxcHX8J6yU7KmLVYIJfV0",
+    "source_sha256": "47d5af23f6e4552ee7a81a286b1d5d1eb74cecbc6474a76059fb2788cdd768f1",
+    "target_digest": "e3c7203b2ceeadc9683c86f37f76958c794d8550aabca1c40c293396fc10663e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard P. Stanley"
+    ],
+    "locator": "Open Problem Garden 36880, opening problem and the definition in discussion paragraph 1",
+    "path": "README.md",
+    "prior_credit": "Richard P. Stanley asked this question in 1995. The Garden note asks for a pair of trees.",
+    "revision": "4aa3758dd3cf9c974109b67771112662c5326163",
+    "sha256": "47d5af23f6e4552ee7a81a286b1d5d1eb74cecbc6474a76059fb2788cdd768f1"
+  },
+  "source_digest": "47d5af23f6e4552ee7a81a286b1d5d1eb74cecbc6474a76059fb2788cdd768f1",
+  "sources": {
+    "README.md": {
+      "sha256": "47d5af23f6e4552ee7a81a286b1d5d1eb74cecbc6474a76059fb2788cdd768f1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Data.Fintype.Card\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n m : ℕ) (T : SimpleGraph (Fin n)) (U : SimpleGraph (Fin m)),\n    T.IsTree ∧ U.IsTree ∧ ¬ Nonempty (T ≃g U) ∧\n    ∀ (k : ℕ), 0 < k → ∀ d : Fin k → ℕ,\n      Nat.card {f : Fin n → Fin k //\n        (∀ v w, T.Adj v w → f v ≠ f w) ∧\n        ∀ i, Nat.card {v : Fin n // f v = i} = d i} =\n      Nat.card {f : Fin m → Fin k //\n        (∀ v w, U.Adj v w → f v ≠ f w) ∧\n        ∀ i, Nat.card {v : Fin m // f v = i} = d i}\n",
+    "state": "preparing",
+    "target_digest": "e3c7203b2ceeadc9683c86f37f76958c794d8550aabca1c40c293396fc10663e"
+  },
+  "target_id": "proposition"
+}

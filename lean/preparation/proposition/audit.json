@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero is excluded because Mathlib trees are nonempty, and orders one to three have a single tree each, so any witness needs at least four vertices.",
+      "clause": "pair",
+      "conclusion": "This clause only introduces the witnesses. The target asserts that the introduced pair satisfies the tree, non-isomorphism and coefficient conjuncts together.",
+      "definitions": "The graphs are Mathlib simple graphs on the first n and the first m natural numbers, so they are finite, loopless and undirected, as graphs are in the Garden note.",
+      "dependencies": "Only Mathlib simple graphs on finite index types are needed. The file elaborates with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 without messages.",
+      "hypotheses": "No condition is put on the orders. The later clauses constrain the pair, and equal coefficients already force equal orders because the all ones vector is counted.",
+      "nonvacuity": "The existential is not trivial. Orellana and Tomba report on page 1 of arXiv 2611.18940v1 that no pair exists up to 29 vertices, and the negation is the open tree conjecture.",
+      "quantifiers": "Existential over two orders and one simple graph on each vertex set, matching the question whether some pair of trees exists. The two orders are chosen independently.",
+      "scope_and_credit": "It covers the existential form of the Garden problem, which Stanley raised on page 170 of his 1995 paper. The Garden note by mdevos, revised by tchow, is the cited edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single vertex counts as a tree, while two isolated vertices or any forest with two components do not, so forests cannot serve as witnesses.",
+      "clause": "trees",
+      "conclusion": "It asserts that each witness is a tree, which is exactly the class restriction in the problem sentence of the Garden note.",
+      "definitions": "SimpleGraph.IsTree means connected and acyclic, and Mathlib connectivity includes a nonempty vertex type, so it means a nonempty connected acyclic simple graph.",
+      "dependencies": "The import Mathlib.Combinatorics.SimpleGraph.Acyclic supplies IsTree and its connectivity requirement. No further definition is involved.",
+      "hypotheses": "Both graphs must be trees. Restricting to trees is essential, since Stanley exhibits two nonisomorphic five-vertex graphs with equal functions on page 170.",
+      "nonvacuity": "Trees exist in every positive order, for example paths, so this conjunct is satisfiable and does not make the existential false on its own.",
+      "quantifiers": "No quantifier of its own. Both conjuncts apply to the two witnesses fixed by the pair clause, one for each tree.",
+      "scope_and_credit": "Trees are unrooted, as in Stanley and in the Garden note. Rooted and directed variants studied elsewhere are not part of this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two relabelings of the four-vertex path are isomorphic and are rejected, so a different vertex numbering can never produce a fake witness.",
+      "clause": "distinct",
+      "conclusion": "It requires the two trees to be nonisomorphic, matching the word non-isomorphic in the problem sentence of the Garden note.",
+      "definitions": "A Mathlib graph isomorphism is a bijection of vertex types that preserves and reflects adjacency, the usual isomorphism of unlabeled graphs.",
+      "dependencies": "It uses SimpleGraph.Iso and Nonempty from Mathlib and Lean core. The file elaborates without messages.",
+      "hypotheses": "Different orders would already rule out isomorphism, but they also make the coefficients differ, so the clause matters only for trees of equal order.",
+      "nonvacuity": "Nonisomorphic trees of equal order exist from four vertices on, for example the path and the star with four vertices each.",
+      "quantifiers": "It negates the existence of a graph isomorphism between the two witnesses, which is a statement about all bijections of the vertex sets.",
+      "scope_and_credit": "No root or vertex order is part of the isomorphism, matching the unrooted trees of the source and of Stanley's question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vector whose entries do not add up to the order gives zero on both sides, and a monomial with a variable beyond k is tested with a larger k.",
+      "clause": "coefficients",
+      "conclusion": "Equality of the two counts for all such palettes and vectors is equality of all monomial coefficients, that is of the two chromatic symmetric functions.",
+      "definitions": "Each vector is an exponent vector on the first k variables. Zero entries mean unused colors, matching the monomials of the formal sum.",
+      "dependencies": "Only functions from Fin k to the natural numbers and Nat.card are used, and all counted types are finite.",
+      "hypotheses": "Requiring a positive palette loses nothing. With no colors only the empty vertex set has a coloring, and trees are nonempty.",
+      "nonvacuity": "For the four-vertex path and star with two colors and class sizes two and two the counts are two and zero, so the condition separates trees.",
+      "quantifiers": "Universal over every positive palette size k and every vector of k natural numbers, so every monomial with finite support is tested.",
+      "scope_and_credit": "It matches the coefficient reading in discussion paragraph 1 of the Garden note and Definition 2.1 of Stanley on page 168.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph has no loops, so a single vertex is unconstrained, and the two ends of every edge must receive different colors.",
+      "clause": "left",
+      "conclusion": "It selects the proper colorings of the first tree among all maps from its vertices to the k labeled colors.",
+      "definitions": "A map from vertices to the palette is proper when adjacent vertices get different colors, as in the proper colorings of the Garden definition.",
+      "dependencies": "Only the adjacency relation of the Mathlib simple graph on the first tree is used.",
+      "hypotheses": "Apart from properness and the class sizes no condition is placed on the coloring, so every proper coloring is counted once.",
+      "nonvacuity": "Every tree is bipartite, so with two colors and the sizes of its bipartition at least one proper coloring exists.",
+      "quantifiers": "Universal over ordered pairs of vertices of the first tree, which is the standard way to say that a coloring is proper.",
+      "scope_and_credit": "Colorings use labeled colors and are not color partitions, which is what the monomial coefficients of Stanley's function count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the second order differs from the first, the all ones vector of the first order already gives different counts.",
+      "clause": "right",
+      "conclusion": "It selects the proper colorings of the second tree that enter the right-hand count of the equality.",
+      "definitions": "A proper coloring of the second tree gives adjacent vertices different colors from the same palette of k labels.",
+      "dependencies": "Only the adjacency relation of the Mathlib simple graph on the second tree is used.",
+      "hypotheses": "The second tree is tested with the same palette size and the same vector as the first, so no condition differs between the sides.",
+      "nonvacuity": "The second tree is bipartite as well, so proper colorings exist on this side for suitable vectors with at least two colors.",
+      "quantifiers": "Universal over ordered pairs of vertices of the second tree, stated the same way as for the first tree.",
+      "scope_and_credit": "It is the same reading of proper coloring as in the left clause, applied to the second tree of the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the entries add up to more or less than the order no map qualifies, so the count is zero, as the coefficient should be.",
+      "clause": "counts",
+      "conclusion": "The left count is the number of proper colorings of the first tree with these class sizes, which is its monomial coefficient.",
+      "definitions": "The number of vertices with a given color is the cardinality of its preimage, so the vector entry is the exponent of that variable.",
+      "dependencies": "Nat.card of finite subtypes from Mathlib computes these cardinalities. Fintype instances exist for all types used.",
+      "hypotheses": "Colors with a zero entry are required to be absent, matching monomials in which those variables do not occur.",
+      "nonvacuity": "With k equal to the order and all entries one every injective map qualifies, so the count is the factorial of the order.",
+      "quantifiers": "Universal over the colors of the palette, so the size of every color class of the first tree is prescribed.",
+      "scope_and_credit": "It matches the sentence in discussion paragraph 1 that color i appears exactly the prescribed number of times.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries and vectors with the wrong total are treated identically on both sides, so these cases cannot create a mismatch.",
+      "clause": "same",
+      "conclusion": "Equating it with the left count states that the two trees have the same coefficient for this monomial.",
+      "definitions": "The class sizes of a coloring of the second tree are counted by the same preimage cardinality as for the first tree.",
+      "dependencies": "Nat.card from Mathlib again, and the equality is between natural numbers, so no coercion is involved.",
+      "hypotheses": "The right count uses exactly the same palette and the same class sizes as the left count, so only the trees differ.",
+      "nonvacuity": "For any two trees of equal order the all ones vector gives equal factorial counts, so the clause is not trivially false.",
+      "quantifiers": "Universal over the colors of the same palette for the second tree, with the same vector as on the left.",
+      "scope_and_credit": "It completes the coefficient comparison that defines equal chromatic symmetric functions in the Garden note.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "04aea03b299b993deddf3528a3c7534487c7d1333671c843b762b85511811479",
+  "repository": "lean4human/L4H-20261222-041151-078A-StanleyTreeChromaticSymmetricCollision",
+  "reviewer_operation": "site-review-p-d80y_wSeiJM-lvuNEcyuGxcHX8J6yU7KmLVYIJfV0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses cover the whole opening problem of node 36880 and the definition it relies on. Pair and trees choose two finite unrooted trees of free orders, distinct demands that they are not isomorphic, and coefficients with left, right, counts and same state that every monomial coefficient of the two chromatic symmetric functions agrees, read as the number of proper colorings with prescribed class sizes exactly as discussion paragraph 1 explains. Nothing in the question is omitted and nothing is added.",
+  "source_digest": "47d5af23f6e4552ee7a81a286b1d5d1eb74cecbc6474a76059fb2788cdd768f1",
+  "target_id": "proposition"
+}
